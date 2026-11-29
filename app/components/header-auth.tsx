@@ -15,10 +15,9 @@ export default function HeaderAuth() {
   const session = useSession();
 
   let authContent: React.ReactNode;
-  if(session.status === "loading") {
-    authContent = null ;
-  }
-  else if (session?.data?.user) {
+  if (session.status === "loading") {
+    authContent = null;
+  } else if (session?.data?.user) {
     authContent = (
       <Popover>
         <PopoverTrigger>
@@ -41,20 +40,22 @@ export default function HeaderAuth() {
   } else {
     authContent = (
       <>
-        <form action={signIn}>
-          <nav>
-            <Button type="submit" variant="secondary">
-              Sign In
-            </Button>
-          </nav>
-        </form>
-        <form action={signIn}>
-          <nav>
-            <Button type="submit" variant="primary">
-              Sign Up
-            </Button>
-          </nav>
-        </form>
+        <div className="flex gap-2">
+          <form action={signIn}>
+            <nav>
+              <Button type="submit" variant="secondary">
+                Sign In
+              </Button>
+            </nav>
+          </form>
+          <form action={signIn}>
+            <nav>
+              <Button type="submit" variant="primary">
+                Sign Up
+              </Button>
+            </nav>
+          </form>
+        </div>
       </>
     );
   }
