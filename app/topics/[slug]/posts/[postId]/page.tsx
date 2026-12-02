@@ -3,6 +3,7 @@ import PostShow from "@/app/components/posts/post-show";
 import CommentList from "@/app/components/comments/comment-list";
 import CommentCreateForm from "@/app/components/comments/comment-create-form";
 import paths from "@/app/paths";
+import { fetchCommentsByPostId } from "@/db/queries/comments";
 
 interface PostShowPageProps {
   params: Promise<{
@@ -10,6 +11,8 @@ interface PostShowPageProps {
     postId: string;
   }>;
 }
+
+export const instant = false;
 
 export default async function PostShowPage({ params }: PostShowPageProps) {
   const { slug, postId } = await params;
@@ -19,9 +22,9 @@ export default async function PostShowPage({ params }: PostShowPageProps) {
       <Link className="underline decoration-solid" href={paths.topicShow(slug)}>
         {"< "}Back to {slug}
       </Link>
-      {/* <PostShow /> */}
-      {/* <CommentCreateForm postId={postId} startOpen /> */}
-      {/* <CommentList comments={comments} /> */}
+      <PostShow postId={postId} />
+      <CommentCreateForm postId={postId} startOpen />
+      <CommentList fetchData={() => fetchCommentsByPostId(postId)} />
     </div>
   );
 }

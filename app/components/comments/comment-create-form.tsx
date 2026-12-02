@@ -1,10 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
-import { useEffect, useRef, useState } from "react";
-import { TextField, TextArea, Label, FieldError, Button } from "@heroui/react";
+import { useActionState, useEffect, useRef, useState } from "react";
+import {
+  TextField,
+  TextArea,
+  Label,
+  FieldError,
+  Button,
+} from "@heroui/react";
+
 import FormButton from "@/app/components/common/form-button";
-import * as actions from "@/app/actions";
+import { createComment } from "@/app/actions";
 
 interface CommentCreateFormProps {
   postId: string;
@@ -19,8 +25,9 @@ export default function CommentCreateForm({
 }: CommentCreateFormProps) {
   const [open, setOpen] = useState(startOpen);
   const ref = useRef<HTMLFormElement | null>(null);
+
   const [formState, action, isPending] = useActionState(
-    actions.createComment.bind(null, { postId, parentId }),
+    createComment.bind(null, { postId, parentId }),
     { errors: {} },
   );
 
@@ -40,28 +47,41 @@ export default function CommentCreateForm({
         <TextField isInvalid={!!formState.errors.content}>
           <Label>Reply</Label>
 
-          <TextArea name="content" placeholder="Enter your comment" />
+          <TextArea
+            name="content"
+            placeholder="Enter your comment"
+          />
 
           {formState.errors.content && (
-            <FieldError>{formState.errors.content.join(", ")}</FieldError>
+            <FieldError>
+              {formState.errors.content.join(", ")}
+            </FieldError>
           )}
         </TextField>
 
-        {formState.errors._form ? (
+        {formState.errors._form && (
           <div className="p-2 bg-red-200 border rounded border-red-400">
             {formState.errors._form.join(", ")}
           </div>
-        ) : null}
+        )}
 
-        <FormButton>Create Comment</FormButton>
+        <FormButton>
+          {isPending ? "Creating..." : "Create Comment"}
+        </FormButton>
       </div>
     </form>
   );
+
   return (
     <div>
-      <Button size="sm" variant="secondary" onClick={() => setOpen(!open)}>
+      <Button
+        size="sm"
+        variant="secondary"
+        onClick={() => setOpen(!open)}
+      >
         Reply
       </Button>
+
       {open && form}
     </div>
   );
