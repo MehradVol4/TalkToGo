@@ -13,8 +13,13 @@ import { useActionState } from "react";
 import FormButton from "../common/form-button";
 import { createPost } from "@/app/actions/create-post";
 
-export default function PostCreateForm() {
-  const [formState, action] = useActionState(createPost, {
+interface PostCreateFormProps {
+  slug:string;
+}
+
+
+export default function PostCreateForm({slug}:PostCreateFormProps) {  
+  const [formState, action] = useActionState(createPost.bind(null,slug), {
     errors: {},
   });
 
