@@ -1,6 +1,7 @@
-import { Search } from "lucide-react";
 import Link from "next/link";
 import HeaderAuth from "./header-auth";
+import SearchInput from "./search-input";
+import { Suspense } from "react";
 export default async function Header() {
   return (
     <header className="mb-6 border-b">
@@ -11,16 +12,9 @@ export default async function Header() {
 
         <div className="flex flex-1 justify-center">
           <div className="relative w-full max-w-md">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-default-400"
-            />
-
-            <input
-              type="search"
-              placeholder="Search..."
-              className="w-full rounded-2sm bg-background-tertiary py-2 pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-primary"
-            />
+            <Suspense>
+              <SearchInput />
+            </Suspense>
           </div>
         </div>
 
